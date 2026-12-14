@@ -1,48 +1,48 @@
 {
-  "theme": "Small, balanced wins",
-  "generatedAt": null,
+  "theme": "Calm, doable momentum",
+  "generatedAt": "2026-12-14T19:24:15.185Z",
   "activities": [
     {
       "day": "Monday",
-      "focus": "Choose one important task and give it a distraction-free 20-minute start.",
-      "movement": "Take a relaxed 10-minute walk or stretch between work blocks.",
-      "reset": "Take three slow breaths before switching to your next task."
+      "focus": "Spend 10 minutes clearing your main workspace or digital desktop so you can start the week with less visual clutter.",
+      "movement": "Try a few gentle neck tilts and wrist circles while seated or standing. Feel free to adjust the pace or skip it if you need rest.",
+      "reset": "Optionally, look away from your screen for a minute and focus on something distant to give your eyes a break."
     },
     {
       "day": "Tuesday",
-      "focus": "Close one small open loop, such as replying to a message or organizing a note.",
-      "movement": "Stand, stretch your shoulders, and move gently for five minutes.",
-      "reset": "Step away from your screen for a short water break."
+      "focus": "Group two or three quick errands or household chores into a single 15-minute burst to get them out of the way.",
+      "movement": "Do a slow, comfortable reach overhead followed by a gentle side-to-side sway for a couple of minutes. Adapt the movement to what feels good today, or skip it altogether.",
+      "reset": "If you like, pour a glass of water or a warm drink and enjoy a few sips without checking any devices."
     },
     {
       "day": "Wednesday",
-      "focus": "Set a 15-minute timer for a task you have been postponing.",
-      "movement": "Add a brief walk or comfortable mobility break to your afternoon.",
-      "reset": "Write down one thing that went well today."
+      "focus": "Take 10 minutes to trim your to-do list down to just the essentials for the rest of the week.",
+      "movement": "Roll your ankles and gently march in place or walk around your space at an easy pace for five minutes. Modify the movement to suit your energy, or pass on it if you prefer.",
+      "reset": "Whenever you feel ready, take a quiet minute to unclench your jaw, drop your shoulders, and breathe naturally."
     },
     {
       "day": "Thursday",
-      "focus": "Pick the next useful action for a personal or work project and complete it.",
-      "movement": "Take a gentle movement break that feels comfortable for you.",
-      "reset": "Pause notifications for ten minutes while you recharge."
+      "focus": "Spend 15 minutes organizing one small digital area, like unsubscribing from a few unwanted emails or sorting recent downloads.",
+      "movement": "Try a few gentle torso twists from a chair or standing position to ease midweek stiffness. Listen to your body—adapt the range of motion or skip it if it doesn't feel right.",
+      "reset": "Optionally, step into another room or look out a window for a couple of minutes to shift your scenery."
     },
     {
       "day": "Friday",
-      "focus": "Spend 15 minutes finishing, saving, or documenting something you started.",
-      "movement": "Take a fresh-air break or walk at an easy pace.",
-      "reset": "Note one task you can comfortably leave for next week."
+      "focus": "Take 10 minutes to jot down a quick list of where things stand so you can close out your week without holding it all in your head.",
+      "movement": "Do a few slow shoulder rolls and gently shake out your hands and arms for three to five minutes. Feel free to tone it down or skip it based on how you feel.",
+      "reset": "If it sounds helpful, close your tabs or silence non-essential alerts for a short breather to mark the transition into the weekend."
     },
     {
       "day": "Saturday",
-      "focus": "Make a little time for a hobby, curiosity, or something you want to learn.",
-      "movement": "Choose an enjoyable low-pressure activity, such as a walk or light stretching.",
-      "reset": "Enjoy a few minutes away from screens."
+      "focus": "Give yourself 15 to 20 minutes to read a few pages, listen to music, or enjoy a creative outlet just for fun.",
+      "movement": "Spend a few minutes doing any light, easygoing movement you enjoy, like a slow stroll or gentle stretching. You can always keep it brief or skip it completely.",
+      "reset": "Optionally, put your phone in another room for 15 minutes and enjoy a little uninterrupted personal time."
     },
     {
       "day": "Sunday",
-      "focus": "Choose one small thing that would make tomorrow easier.",
-      "movement": "Move in a way that feels restorative and comfortable.",
-      "reset": "Take a quiet moment to notice how you want the new week to feel."
+      "focus": "Spend 10 minutes setting out one or two things you'll need tomorrow, like a bag, notes, or a tidy spot for your morning routine.",
+      "movement": "Try a few slow, relaxed stretches for your back, arms, or legs while seated or lying down. Adjust the movement to your comfort level or skip it if you'd rather just rest.",
+      "reset": "If you'd like, take a brief moment to appreciate one small thing you handled well this week."
     }
   ]
 }
