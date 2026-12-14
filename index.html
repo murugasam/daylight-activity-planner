@@ -56,7 +56,7 @@
       <button type="button" data-filter="done" aria-pressed="false">Done</button>
     </nav>
     <ul id="task-list"></ul>
-    <p id="empty-state">No tasks here yet. Add one small step to get started.</p>
+    <p id="empty-state" aria-live="polite">No tasks here yet. Add one small step to get started.</p>
     <button id="clear-completed" type="button">Clear completed</button>
   </main>
   <script>
@@ -79,6 +79,12 @@
       const save = () => {
         try { localStorage.setItem(storageKey, JSON.stringify(tasks)); } catch {}
         render();
+      };
+      const getEmptyMessage = () => {
+        if (tasks.length === 0) return "No tasks here yet. Add one small step to get started.";
+        if (filter === "active") return "All caught up! Every task is complete.";
+        if (filter === "done") return "No completed tasks yet. Check one off to see it here.";
+        return "No tasks match this filter.";
       };
       const render = () => {
         list.replaceChildren();
@@ -111,6 +117,7 @@
         });
         const remaining = tasks.filter(task => !task.done).length;
         count.textContent = remaining + (remaining === 1 ? " task left" : " tasks left");
+        empty.textContent = getEmptyMessage();
         empty.hidden = visible.length > 0;
         clearButton.disabled = !tasks.some(task => task.done);
       };
