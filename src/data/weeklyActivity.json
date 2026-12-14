@@ -1,0 +1,48 @@
+{
+  "theme": "Small, balanced wins",
+  "generatedAt": null,
+  "activities": [
+    {
+      "day": "Monday",
+      "focus": "Choose one important task and give it a distraction-free 20-minute start.",
+      "movement": "Take a relaxed 10-minute walk or stretch between work blocks.",
+      "reset": "Take three slow breaths before switching to your next task."
+    },
+    {
+      "day": "Tuesday",
+      "focus": "Close one small open loop, such as replying to a message or organizing a note.",
+      "movement": "Stand, stretch your shoulders, and move gently for five minutes.",
+      "reset": "Step away from your screen for a short water break."
+    },
+    {
+      "day": "Wednesday",
+      "focus": "Set a 15-minute timer for a task you have been postponing.",
+      "movement": "Add a brief walk or comfortable mobility break to your afternoon.",
+      "reset": "Write down one thing that went well today."
+    },
+    {
+      "day": "Thursday",
+      "focus": "Pick the next useful action for a personal or work project and complete it.",
+      "movement": "Take a gentle movement break that feels comfortable for you.",
+      "reset": "Pause notifications for ten minutes while you recharge."
+    },
+    {
+      "day": "Friday",
+      "focus": "Spend 15 minutes finishing, saving, or documenting something you started.",
+      "movement": "Take a fresh-air break or walk at an easy pace.",
+      "reset": "Note one task you can comfortably leave for next week."
+    },
+    {
+      "day": "Saturday",
+      "focus": "Make a little time for a hobby, curiosity, or something you want to learn.",
+      "movement": "Choose an enjoyable low-pressure activity, such as a walk or light stretching.",
+      "reset": "Enjoy a few minutes away from screens."
+    },
+    {
+      "day": "Sunday",
+      "focus": "Choose one small thing that would make tomorrow easier.",
+      "movement": "Move in a way that feels restorative and comfortable.",
+      "reset": "Take a quiet moment to notice how you want the new week to feel."
+    }
+  ]
+}
