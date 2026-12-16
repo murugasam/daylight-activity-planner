@@ -107,7 +107,7 @@ h1 em { color: var(--green); font-style: normal; }
 .hero-link { display: inline-flex; align-items: center; gap: 9px; color: var(--green-deep); font-size: .87rem; font-weight: 700; text-decoration: none; }
 .hero-link span { display: grid; width: 22px; height: 22px; place-items: center; background: rgba(255,255,255,.62); border-radius: 50%; transition: transform .16s ease; }
 .hero-link:hover span { transform: translateY(3px); }
-.hero-link:focus-visible, .brand:focus-visible, .completion-button:focus-visible, .day-button:focus-visible { outline: 3px solid #88ae91; outline-offset: 4px; }
+.hero-link:focus-visible, .brand:focus-visible, .completion-button:focus-visible, .day-button:focus-visible, .today-jump:focus-visible { outline: 3px solid #88ae91; outline-offset: 4px; }
 
 .week-card {
   padding: 23px 24px 21px;
@@ -144,7 +144,7 @@ h1 em { color: var(--green); font-style: normal; }
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
   padding: 10px 13px;
   text-align: left;
   background: rgba(255, 255, 255, .66);
@@ -155,17 +155,46 @@ h1 em { color: var(--green); font-style: normal; }
 }
 .day-button:hover { transform: translateY(-2px); border-color: #b8ccbb; box-shadow: 0 8px 16px rgba(37, 67, 49, .06); }
 .day-button.selected { color: #fff; background: var(--green); border-color: var(--green); box-shadow: 0 8px 16px rgba(47, 102, 81, .18); }
-.day-button-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.day-button-top, .day-button-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .day-short { font-size: .82rem; font-weight: 750; }
 .today-indicator { width: 6px; height: 6px; background: #e9bd77; border-radius: 50%; }
 .day-meta { color: #8b978d; font-size: .65rem; }
 .day-button.selected .day-meta { color: #d8e7dc; }
 .day-button.selected .today-indicator { background: #f7d29a; }
 
+.day-dots { display: inline-flex; align-items: center; gap: 4px; }
+.day-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dfe6df;
+  transition: background .16s ease, transform .16s ease;
+}
+.day-dot.done[data-tone="sunrise"] { background: #d69d4c; }
+.day-dot.done[data-tone="leaf"] { background: #5a8f6f; }
+.day-dot.done[data-tone="sky"] { background: #6f9da6; }
+.day-button.selected .day-dot { background: rgba(255, 255, 255, .28); }
+.day-button.selected .day-dot.done[data-tone="sunrise"] { background: #f7d29a; }
+.day-button.selected .day-dot.done[data-tone="leaf"] { background: #b8dfc3; }
+.day-button.selected .day-dot.done[data-tone="sky"] { background: #c5e3e8; }
+
 .today-section { padding-top: 48px; }
 .today-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 17px; }
 .today-heading .eyebrow { margin-bottom: 7px; }
-.daily-meter { width: 130px; height: 5px; margin-bottom: 5px; overflow: hidden; background: #e6ebe5; border-radius: 99px; }
+.today-actions { display: flex; align-items: center; gap: 14px; margin-bottom: 3px; }
+.today-jump {
+  padding: 6px 12px;
+  color: var(--green-deep);
+  background: rgba(255, 255, 255, .76);
+  border: 1px solid #cddcce;
+  border-radius: 99px;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease;
+}
+.today-jump:hover { background: #eaf3eb; border-color: #aac3ae; }
+.daily-meter { width: 130px; height: 5px; overflow: hidden; background: #e6ebe5; border-radius: 99px; }
 .daily-meter-fill { display: block; height: 100%; background: #78a183; border-radius: inherit; transition: width .25s ease; }
 .activity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .activity-card {
@@ -223,7 +252,8 @@ h1 em { color: var(--green); font-style: normal; }
   .day-button { min-height: 63px; }
   .section-heading h2, .today-heading h2 { font-size: 1.35rem; }
   .today-heading { align-items: flex-start; flex-direction: column; gap: 13px; }
-  .daily-meter { width: 100%; margin: 0; }
+  .today-actions { width: 100%; justify-content: space-between; margin: 0; }
+  .daily-meter { flex: 1; width: auto; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 7px; }
 }
 
