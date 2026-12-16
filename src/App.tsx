@@ -19,16 +19,22 @@ type WeeklyPlan = {
 };
 
 const plan = weeklyActivityData as WeeklyPlan;
-const STORAGE_KEY = "daily-activity-planner-completions-v1";
+const STORAGE_KEY = "daylight-completions-v1";
 
-const activityTypes: { key: ActivityKey; label: string; symbol: string; prompt: string }[] = [
-  { key: "focus", label: "Focus", symbol: "01", prompt: "A small step for your attention" },
-  { key: "movement", label: "Move", symbol: "02", prompt: "A comfortable way to reset your body" },
-  { key: "reset", label: "Reset", symbol: "03", prompt: "A little breathing room" },
+const activityTypes: {
+  key: ActivityKey;
+  label: string;
+  icon: string;
+  helper: string;
+  tone: string;
+}[] = [
+  { key: "focus", label: "Focus", icon: "✦", helper: "Make space for what matters", tone: "sunrise" },
+  { key: "movement", label: "Move", icon: "↗", helper: "Find a little energy", tone: "leaf" },
+  { key: "reset", label: "Reset", icon: "☼", helper: "Take a softer pause", tone: "sky" },
 ];
 
-function getToday(): Day {
-  const name = new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(new Date());
+function getToday(date: Date): Day {
+  const name = new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(date);
   return DAYS.includes(name as Day) ? (name as Day) : "Monday";
 }
 
@@ -44,8 +50,15 @@ function readCompletions(): Record<string, boolean> {
   }
 }
 
+function getGreeting(hour: number): string {
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}
+
 export default function App() {
-  const today = getToday();
+  const [now] = useState(() => new Date());
+  const today = getToday(now);
   const [selectedDay, setSelectedDay] = useState<Day>(today);
   const [completions, setCompletions] = useState<Record<string, boolean>>(readCompletions);
 
@@ -53,7 +66,7 @@ export default function App() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(completions));
     } catch {
-      // The planner still works if browser storage is unavailable.
+      // The planner remains usable when browser storage is unavailable.
     }
   }, [completions]);
 
@@ -62,116 +75,174 @@ export default function App() {
     () => activityTypes.filter((item) => completions[selectedDay + ":" + item.key]).length,
     [completions, selectedDay],
   );
-  const progress = Math.round((completedCount / activityTypes.length) * 100);
+  const weekCompletedCount = useMemo(
+    () => DAYS.reduce(
+      (total, day) => total + activityTypes.filter((item) => completions[day + ":" + item.key]).length,
+      0,
+    ),
+    [completions],
+  );
+  const dailyProgress = Math.round((completedCount / activityTypes.length) * 100);
+  const weeklyProgress = Math.round((weekCompletedCount / (DAYS.length * activityTypes.length)) * 100);
 
   function toggleCompletion(key: ActivityKey) {
     const completionId = selectedDay + ":" + key;
-    setCompletions((current) => ({
-      ...current,
-      [completionId]: !current[completionId],
-    }));
+    setCompletions((current) => ({ ...current, [completionId]: !current[completionId] }));
   }
 
-  const lastUpdated = plan.generatedAt
+  const dateLabel = new Intl.DateTimeFormat("en-IN", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }).format(now);
+  const updatedLabel = plan.generatedAt
     ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" }).format(new Date(plan.generatedAt))
-    : "Starter plan";
+    : "A fresh start";
 
   return (
-    <div className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#top" aria-label="Daily Activity home">
-          <span className="brand-mark" aria-hidden="true">✳</span>
-          <span>daylight</span>
+    <div className="app-shell" id="top">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="Daylight home">
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <circle cx="16" cy="16" r="5.5" />
+              <path d="M16 3.5v4M16 24.5v4M3.5 16h4M24.5 16h4M7.2 7.2l2.9 2.9m11.8 11.8 2.9 2.9m0-17.6-2.9 2.9M10.1 21.9l-2.9 2.9" />
+            </svg>
+          </span>
+          <span className="brand-name">daylight</span>
         </a>
-        <div className="topbar-note">
+
+        <div className="header-note">
           <span className="status-dot" aria-hidden="true" />
-          <span>Made for real life</span>
+          <span>A little more room in your day</span>
         </div>
       </header>
 
-      <main id="top" className="planner">
-        <section className="intro">
-          <div className="intro-copy">
-            <p className="eyebrow">Your AI activity guide</p>
-            <h1>Make room for<br /><span>what matters today.</span></h1>
-            <p className="intro-text">
-              A flexible mix of focus, movement, and small resets, shaped for a modern day.
-              Keep what helps and skip what does not.
+      <main id="main-content" className="page-content">
+        <section className="hero" aria-labelledby="hero-heading">
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="hero-copy">
+            <p className="eyebrow">{getGreeting(now.getHours())} · {dateLabel}</p>
+            <h1 id="hero-heading">Make room for<br /><em>what matters today.</em></h1>
+            <p className="hero-text">
+              A thoughtful mix of focus, movement, and small pauses for the life you already have.
+              Start anywhere. Keep it gentle.
             </p>
+            <a className="hero-link" href="#today">
+              See today’s ideas <span aria-hidden="true">↓</span>
+            </a>
           </div>
-          <aside className="plan-card" aria-label="This week's plan theme">
-            <div className="plan-card-top">
-              <span className="sparkle" aria-hidden="true">✦</span>
-              <span className="plan-label">WEEKLY AI PLAN</span>
+
+          <aside className="week-card" aria-label="Your weekly overview">
+            <div className="week-card-heading">
+              <div>
+                <p className="card-kicker">THIS WEEK’S INTENTION</p>
+                <h2>{plan.theme}</h2>
+              </div>
+              <span className="week-spark" aria-hidden="true">✦</span>
             </div>
-            <p className="plan-theme">{plan.theme}</p>
-            <p className="plan-updated">Updated {lastUpdated}</p>
+            <p className="week-card-copy">A few small steps can change the feel of a whole week.</p>
+            <div className="week-meter-label">
+              <span>Your week so far</span>
+              <strong>{weekCompletedCount} of 21</strong>
+            </div>
+            <div
+              className="progress-track"
+              role="progressbar"
+              aria-label="Weekly activities completed"
+              aria-valuemin={0}
+              aria-valuemax={21}
+              aria-valuenow={weekCompletedCount}
+            >
+              <span className="progress-fill" style={{ width: weeklyProgress + "%" }} />
+            </div>
+            <p className="plan-updated">Plan refreshed {updatedLabel}</p>
           </aside>
         </section>
 
-        <section className="day-section" aria-labelledby="day-heading">
+        <section className="week-section" id="week" aria-labelledby="week-heading">
           <div className="section-heading">
             <div>
               <p className="eyebrow">Seven days, your pace</p>
-              <h2 id="day-heading">Choose your day</h2>
+              <h2 id="week-heading">Choose a day</h2>
             </div>
-            <div className="progress-summary">
-              <strong>{completedCount} of 3</strong>
-              <span>small steps done</span>
+            <div className="day-progress" aria-live="polite">
+              <span className="day-progress-number">{completedCount}<small> / 3</small></span>
+              <span className="day-progress-copy">little wins today</span>
             </div>
           </div>
 
-          <nav className="day-picker" aria-label="Choose a day">
+          <nav className="day-picker" aria-label="Choose a day to view">
             {DAYS.map((day) => {
               const dayCompleted = activityTypes.filter((item) => completions[day + ":" + item.key]).length;
               const selected = day === selectedDay;
+              const isToday = day === today;
               return (
                 <button
                   className={selected ? "day-button selected" : "day-button"}
                   key={day}
                   type="button"
+                  aria-label={day + (isToday ? ", today" : "") + ", " + dayCompleted + " of 3 ideas completed"}
                   aria-pressed={selected}
                   onClick={() => setSelectedDay(day)}
                 >
-                  <span className="day-short">{day.slice(0, 3)}</span>
-                  <span className="day-meta">{day === today ? "Today" : dayCompleted + "/3"}</span>
+                  <span className="day-button-top">
+                    <span className="day-short">{day.slice(0, 3)}</span>
+                    {isToday && <span className="today-indicator" aria-hidden="true" />}
+                  </span>
+                  <span className="day-meta">{dayCompleted === 3 ? "All done" : dayCompleted + " of 3"}</span>
                 </button>
               );
             })}
           </nav>
         </section>
 
-        <section className="activities" aria-label={selectedDay + " activity ideas"}>
-          {dayPlan ? activityTypes.map((item) => {
-            const done = Boolean(completions[selectedDay + ":" + item.key]);
-            return (
-              <article className={done ? "activity-card completed" : "activity-card"} key={item.key}>
-                <div className="activity-card-header">
-                  <span className="activity-symbol" aria-hidden="true">{item.symbol}</span>
-                  <span className="activity-label">{item.label}</span>
-                  {done && <span className="done-tag">Done</span>}
-                </div>
-                <h3>{item.prompt}</h3>
-                <p className="activity-copy">{dayPlan[item.key]}</p>
-                <button
-                  className="completion-button"
-                  type="button"
-                  aria-pressed={done}
-                  onClick={() => toggleCompletion(item.key)}
-                >
-                  <span className="completion-check" aria-hidden="true">{done ? "✓" : ""}</span>
-                  {done ? "Completed" : "Mark complete"}
-                </button>
-              </article>
-            );
-          }) : (
-            <p className="missing-plan">This day is not in the current plan. The next weekly refresh will add it.</p>
-          )}
+        <section className="today-section" id="today" aria-labelledby="today-heading">
+          <div className="today-heading">
+            <div>
+              <p className="eyebrow">{selectedDay === today ? "A gentle place to begin" : "Your selected day"}</p>
+              <h2 id="today-heading">{selectedDay}, thoughtfully planned</h2>
+            </div>
+            <div className="daily-meter" aria-label={dailyProgress + "% of this day's ideas completed"}>
+              <span className="daily-meter-fill" style={{ width: dailyProgress + "%" }} />
+            </div>
+          </div>
+
+          <div className="activity-grid">
+            {dayPlan ? activityTypes.map((item) => {
+              const done = Boolean(completions[selectedDay + ":" + item.key]);
+              return (
+                <article className={done ? "activity-card completed" : "activity-card"} data-tone={item.tone} key={item.key}>
+                  <div className="activity-card-top">
+                    <span className="activity-icon" aria-hidden="true">{item.icon}</span>
+                    <span className="activity-label">{item.label}</span>
+                    {done && <span className="done-tag">Done</span>}
+                  </div>
+                  <p className="activity-helper">{item.helper}</p>
+                  <p className="activity-copy">{dayPlan[item.key]}</p>
+                  <button
+                    className="completion-button"
+                    type="button"
+                    aria-pressed={done}
+                    onClick={() => toggleCompletion(item.key)}
+                  >
+                    <span className="completion-check" aria-hidden="true">{done ? "✓" : ""}</span>
+                    {done ? "Marked complete" : "Mark as complete"}
+                  </button>
+                </article>
+              );
+            }) : (
+              <p className="missing-plan">There are no ideas for this day yet. Check back when the next week begins.</p>
+            )}
+          </div>
         </section>
 
-        <footer className="planner-footer">
+        <footer className="site-footer">
+          <span className="footer-brand">daylight <span aria-hidden="true">✳</span></span>
           <span>Small steps are optional. Make each idea your own.</span>
-          <span>Plan refreshes weekly with AI.</span>
+          <span>Your check-ins stay in this browser.</span>
         </footer>
       </main>
     </div>
