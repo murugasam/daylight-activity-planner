@@ -84,6 +84,7 @@ export default function App() {
   );
   const dailyProgress = Math.round((completedCount / activityTypes.length) * 100);
   const weeklyProgress = Math.round((weekCompletedCount / (DAYS.length * activityTypes.length)) * 100);
+  const isViewingToday = selectedDay === today;
 
   function toggleCompletion(key: ActivityKey) {
     const completionId = selectedDay + ":" + key;
@@ -170,7 +171,9 @@ export default function App() {
             </div>
             <div className="day-progress" aria-live="polite">
               <span className="day-progress-number">{completedCount}<small> / 3</small></span>
-              <span className="day-progress-copy">little wins today</span>
+              <span className="day-progress-copy">
+                {isViewingToday ? "little wins today" : "little wins on " + selectedDay}
+              </span>
             </div>
           </div>
 
@@ -192,7 +195,21 @@ export default function App() {
                     <span className="day-short">{day.slice(0, 3)}</span>
                     {isToday && <span className="today-indicator" aria-hidden="true" />}
                   </span>
-                  <span className="day-meta">{dayCompleted === 3 ? "All done" : dayCompleted + " of 3"}</span>
+                  <span className="day-button-bottom">
+                    <span className="day-meta">{dayCompleted === 3 ? "All done" : dayCompleted + " of 3"}</span>
+                    <span className="day-dots" aria-hidden="true">
+                      {activityTypes.map((item) => {
+                        const itemDone = Boolean(completions[day + ":" + item.key]);
+                        return (
+                          <span
+                            key={item.key}
+                            className={itemDone ? "day-dot done" : "day-dot"}
+                            data-tone={item.tone}
+                          />
+                        );
+                      })}
+                    </span>
+                  </span>
                 </button>
               );
             })}
@@ -202,11 +219,29 @@ export default function App() {
         <section className="today-section" id="today" aria-labelledby="today-heading">
           <div className="today-heading">
             <div>
-              <p className="eyebrow">{selectedDay === today ? "A gentle place to begin" : "Your selected day"}</p>
+              <p className="eyebrow">{isViewingToday ? "A gentle place to begin" : "Your selected day"}</p>
               <h2 id="today-heading">{selectedDay}, thoughtfully planned</h2>
             </div>
-            <div className="daily-meter" aria-label={dailyProgress + "% of this day's ideas completed"}>
-              <span className="daily-meter-fill" style={{ width: dailyProgress + "%" }} />
+            <div className="today-actions">
+              {!isViewingToday && (
+                <button
+                  className="today-jump"
+                  type="button"
+                  onClick={() => setSelectedDay(today)}
+                >
+                  Back to today
+                </button>
+              )}
+              <div
+                className="daily-meter"
+                role="progressbar"
+                aria-label={selectedDay + " activities completed"}
+                aria-valuemin={0}
+                aria-valuemax={activityTypes.length}
+                aria-valuenow={completedCount}
+              >
+                <span className="daily-meter-fill" style={{ width: dailyProgress + "%" }} />
+              </div>
             </div>
           </div>
 
