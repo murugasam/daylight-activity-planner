@@ -82,6 +82,17 @@ export default function App() {
     ),
     [completions],
   );
+  const categoryCounts = useMemo(
+    () => activityTypes.map((item) => {
+      const count = DAYS.filter((day) => completions[day + ":" + item.key]).length;
+      return {
+        ...item,
+        count,
+        percent: Math.round((count / DAYS.length) * 100),
+      };
+    }),
+    [completions],
+  );
   const dailyProgress = Math.round((completedCount / activityTypes.length) * 100);
   const weeklyProgress = Math.round((weekCompletedCount / (DAYS.length * activityTypes.length)) * 100);
   const isViewingToday = selectedDay === today;
@@ -159,6 +170,20 @@ export default function App() {
             >
               <span className="progress-fill" style={{ width: weeklyProgress + "%" }} />
             </div>
+            <ul className="week-balance" aria-label="Weekly balance by activity type">
+              {categoryCounts.map((item) => (
+                <li className="balance-pill" data-tone={item.tone} key={item.key}>
+                  <div className="balance-pill-top">
+                    <span className="balance-icon" aria-hidden="true">{item.icon}</span>
+                    <span className="balance-label">{item.label}</span>
+                    <span className="balance-count">{item.count}/{DAYS.length}</span>
+                  </div>
+                  <span className="balance-track" aria-hidden="true">
+                    <span className="balance-fill" style={{ width: item.percent + "%" }} />
+                  </span>
+                </li>
+              ))}
+            </ul>
             <p className="plan-updated">Plan refreshed {updatedLabel}</p>
           </aside>
         </section>
