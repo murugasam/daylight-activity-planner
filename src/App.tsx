@@ -75,6 +75,10 @@ export default function App() {
     () => activityTypes.filter((item) => completions[selectedDay + ":" + item.key]).length,
     [completions, selectedDay],
   );
+  const nextActivity = useMemo(
+    () => activityTypes.find((item) => !completions[selectedDay + ":" + item.key]) ?? null,
+    [completions, selectedDay],
+  );
   const weekCompletedCount = useMemo(
     () => DAYS.reduce(
       (total, day) => total + activityTypes.filter((item) => completions[day + ":" + item.key]).length,
@@ -100,6 +104,16 @@ export default function App() {
   function toggleCompletion(key: ActivityKey) {
     const completionId = selectedDay + ":" + key;
     setCompletions((current) => ({ ...current, [completionId]: !current[completionId] }));
+  }
+
+  function resetSelectedDay() {
+    setCompletions((current) => {
+      const updated = { ...current };
+      for (const item of activityTypes) {
+        delete updated[selectedDay + ":" + item.key];
+      }
+      return updated;
+    });
   }
 
   const dateLabel = new Intl.DateTimeFormat("en-IN", {
@@ -269,6 +283,52 @@ export default function App() {
               </div>
             </div>
           </div>
+
+          {dayPlan && (
+            <div
+              className={nextActivity ? "rhythm-banner" : "rhythm-banner all-done"}
+              data-tone={nextActivity ? nextActivity.tone : "complete"}
+              aria-live="polite"
+            >
+              <div className="rhythm-banner-copy">
+                <span className="rhythm-banner-icon" aria-hidden="true">
+                  {nextActivity ? nextActivity.icon : "✓"}
+                </span>
+                <p className="rhythm-banner-text">
+                  {nextActivity ? (
+                    <>
+                      <strong>{completedCount === 0 ? "Start with " : "Next up: "}{nextActivity.label}</strong>
+                      <span> — {nextActivity.helper.toLowerCase()}.</span>
+                    </>
+                  ) : (
+                    <>
+                      <strong>All three rhythms complete for {selectedDay}.</strong>
+                      <span> Take the rest of the day at your own pace.</span>
+                    </>
+                  )}
+                </p>
+              </div>
+              <div className="rhythm-banner-actions">
+                {nextActivity ? (
+                  <button
+                    className="rhythm-action"
+                    type="button"
+                    onClick={() => toggleCompletion(nextActivity.key)}
+                  >
+                    Complete {nextActivity.label}
+                  </button>
+                ) : (
+                  <button
+                    className="rhythm-action secondary"
+                    type="button"
+                    onClick={resetSelectedDay}
+                  >
+                    Reset {selectedDay}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
 
           <div className="activity-grid">
             {dayPlan ? activityTypes.map((item) => {
